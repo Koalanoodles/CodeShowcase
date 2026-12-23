@@ -124,7 +124,7 @@ public class SuperPowers : MonoBehaviour
                 }
 
                 StartCoroutine(DisableObject(InhaleParticles, 0.5f)); // Hide particles after some time
-                return;
+                break;
 
             case character.copper:
                 if (NearGen)
@@ -133,7 +133,7 @@ public class SuperPowers : MonoBehaviour
                     FindFirstObjectByType<CircuitPuzzleLogic>().StartPuzzle(); // Shows the circuit UI and handles all the logic involved with setting the puzzle up
                     Time.timeScale = 0f;
                 }
-                return;
+                break;
 
             case character.chromium:
 
@@ -151,13 +151,13 @@ public class SuperPowers : MonoBehaviour
                         }
                     }
                 }
-                return;
+                break;
 
             case character.water:
                 removingfire = !removingfire; // Toggle the bool to activate/deactivate the fire
                 GameManager.GetComponent<SoundManager>().Sound(19);
                 DropParticle.SetActive(removingfire);
-                return;
+                break;
         }
 
         if (CanInteractLithmus) // All characters can use the lithmus paper so it's outside of the switch-case statement
@@ -217,15 +217,15 @@ public class SuperPowers : MonoBehaviour
                 }
 
                 StartCoroutine(DisableObject(ExhaleParticles, 0.5f));
-                return;
+                break;
 
             case character.water:
                 liquify();
-                return;
+                break;
 
             case character.mercury:
                 liquify();
-                return;
+                break;
         }
     }
 

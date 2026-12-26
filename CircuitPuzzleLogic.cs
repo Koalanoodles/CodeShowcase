@@ -52,8 +52,6 @@ public class CircuitPuzzleLogic : MonoBehaviour
                     // Rot 0/180 points left and right
                     // Rot 90/270 points up and down
 
-                    connects = false;
-                    checkResult = new Vector3Int();
                     switch (currentRot) // Checks if the wire connects to the previous wire
                     {
                         case 0:
@@ -102,8 +100,6 @@ public class CircuitPuzzleLogic : MonoBehaviour
                     // Rot 90 points up and right
                     // Rot 180 points up and left
                     // Rot 270 points down and left
-                    connects = false;
-                    checkResult = new Vector3Int();
                     switch (currentRot) // Checks if the wire connects to the previous wire
                     {
                         case 0:
@@ -171,8 +167,6 @@ public class CircuitPuzzleLogic : MonoBehaviour
                     // Rot 90 ignores left
                     // Rot 180 ignores down
                     // Rot 270 ignores right
-                    connects = false;
-                    checkResult = new Vector3Int();
                     switch (currentRot) // Checks if the wire connects to the previous wire
                     {
                         case 0:
@@ -327,8 +321,6 @@ public class CircuitPuzzleLogic : MonoBehaviour
                     prevRot = checkResult.z;
                     break;
                 case 3: // Cross (always correct regardless of rotation)
-                    connects = true;
-                    checkResult = new Vector3Int();
                     if (prevRot == 0) // Check if connection was to the right
                     {
                         checkResult = checkNewWirePlausability(currentCheck, 3); // Check to the downwards
@@ -408,7 +400,6 @@ public class CircuitPuzzleLogic : MonoBehaviour
 
                     if(prevCheck == -10)
                     {
-                        checkResult = new Vector3Int();
                         switch (currentRot) // Check if the wire is connected to anything
                         {
                             case 0:
@@ -439,9 +430,6 @@ public class CircuitPuzzleLogic : MonoBehaviour
                     // Rot 90 points up
                     // Rot 180 points left
                     // Rot 270 points down
-
-                    connects = false;
-
                     switch (currentRot) // Checks if the wire connects to the previous wire
                     {
                         case 0:
